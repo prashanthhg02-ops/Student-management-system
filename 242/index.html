@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Student Manager</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Campus home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.2V16c2.8 2.2 7.2 2.2 10 0v-4.8M21 9v6"/></svg>
+          </span>
+          <span>campus<span class="brand-light">desk</span></span>
+        </a>
+        <p class="nav-caption">WORKSPACE</p>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="#overview" data-nav="overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>
+            Overview
+          </a>
+          <a class="nav-link active" href="#students" data-nav="students">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Students
+            <span class="nav-count" id="sidebar-count">0</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon">?</span>
+            <div><strong>Need a hand?</strong><span>Manage your student records</span></div>
+          </div>
+          <div class="profile">
+            <span class="avatar admin-avatar">AD</span>
+            <div class="profile-copy"><strong>Admin</strong><span>Administrator</span></div>
+            <span class="profile-menu" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="students">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong>Students</strong></div>
+          <div class="topbar-right">
+            <span class="today-label" id="today-label"></span>
+            <span class="avatar top-avatar" aria-label="Admin">AD</span>
+          </div>
+        </header>
+
+        <section class="page-content" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">PEOPLE &amp; RECORDS</p>
+              <h1 id="page-title">Students <span class="title-count" id="title-count">0</span></h1>
+              <p class="page-subtitle">A clear view of your student community.</p>
+            </div>
+            <button class="button button-primary" id="add-student">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Add student
+            </button>
+          </div>
+
+          <section class="stats-grid" aria-label="Student summary">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Total students</span><span class="stat-icon icon-purple">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span></div>
+              <div class="stat-value" id="stat-total">0</div>
+              <div class="stat-note"><span class="stat-dot purple-dot"></span> Across all programs</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Active students</span><span class="stat-icon icon-green">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+              </span></div>
+              <div class="stat-value" id="stat-active">0</div>
+              <div class="stat-note"><span class="stat-dot green-dot"></span> Currently enrolled</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">On leave</span><span class="stat-icon icon-orange">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span></div>
+              <div class="stat-value" id="stat-leave">0</div>
+              <div class="stat-note"><span class="stat-dot orange-dot"></span> Temporarily away</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-label">Programs</span><span class="stat-icon icon-blue">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+              </span></div>
+              <div class="stat-value" id="stat-programs">0</div>
+              <div class="stat-note"><span class="stat-dot blue-dot"></span> Distinct study programs</div>
+            </article>
+          </section>
+
+          <section class="directory-card" aria-labelledby="directory-title">
+            <div class="directory-heading">
+              <div><h2 id="directory-title">Student directory</h2><p>View and manage your student records.</p></div>
+              <button class="button button-outline" id="export-csv" type="button" title="Download the current student list as CSV">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+                Export
+              </button>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="search-input" type="search" placeholder="Search students..." autocomplete="off" aria-label="Search students">
+                <kbd>/</kbd>
+              </label>
+              <label class="filter-box">
+                <span class="sr-only">Filter by status</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"/></svg>
+                <select id="status-filter">
+                  <option value="All">All statuses</option>
+                  <option value="Active">Active</option>
+                  <option value="On Leave">On leave</option>
+                  <option value="Graduated">Graduated</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+              </label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>
+                  <th scope="col">STUDENT</th>
+                  <th scope="col">PROGRAM</th>
+                  <th scope="col">YEAR</th>
+                  <th scope="col">STATUS</th>
+                  <th scope="col" class="actions-heading">ACTIONS</th>
+                </tr></thead>
+                <tbody id="student-rows"></tbody>
+              </table>
+              <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+                <h3 id="empty-title">No students yet</h3>
+                <p id="empty-copy">Add your first student to get the directory started.</p>
+                <button class="button button-primary button-small" id="empty-add">Add a student</button>
+              </div>
+            </div>
+            <div class="table-footer"><span id="results-label">Showing 0 students</span><span class="footer-note"><span class="live-dot"></span> Data saved to your local database</span></div>
+          </section>
+          <footer class="page-footer">CampusDesk <span>·</span> Student records, made simple.</footer>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">STUDENT PROFILE</p><h2 id="modal-title">Add a student</h2></div>
+          <button class="icon-button" id="close-modal" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+        </div>
+        <form id="student-form">
+          <div class="form-grid">
+            <label class="form-field full-field"><span>Full name <b>*</b></span><input name="full_name" required maxlength="120" placeholder="e.g. Maya Chen"></label>
+            <label class="form-field"><span>Email address <b>*</b></span><input name="email" type="email" required maxlength="254" placeholder="maya@school.edu"></label>
+            <label class="form-field"><span>Phone number</span><input name="phone" type="tel" maxlength="30" placeholder="+1 (555) 000-0000"></label>
+            <label class="form-field full-field"><span>Program <b>*</b></span><input name="program" required maxlength="120" placeholder="e.g. Computer Science"></label>
+            <label class="form-field"><span>Year of study <b>*</b></span><select name="year" required><option value="">Select year</option><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></label>
+            <label class="form-field"><span>Status</span><select name="status"><option>Active</option><option>On Leave</option><option>Graduated</option></select></label>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <div class="modal-actions"><button class="button button-outline" id="cancel-modal" type="button">Cancel</button><button class="button button-primary" id="save-student" type="submit">Save student</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
